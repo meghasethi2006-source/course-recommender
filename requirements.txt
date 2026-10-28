@@ -1,0 +1,7 @@
+# Use the small CPU-only version of PyTorch (no GPU needed; much faster to install)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+pandas>=2.0
+numpy
+sentence-transformers>=3.0
+streamlit>=1.37

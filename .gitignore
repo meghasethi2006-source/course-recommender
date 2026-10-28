@@ -1,0 +1,9 @@
+# Virtual environment (recreate with: pip install -r requirements.txt)
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Embeddings cache - recreated automatically on first run
+data/course_embeddings.npz

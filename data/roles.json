@@ -1,0 +1,51 @@
+{
+  "Data Scientist": [
+    "Python",
+    "SQL",
+    "Statistics",
+    "Probability",
+    "Linear Algebra",
+    "Data Visualization",
+    "R Programming",
+    "Machine Learning"
+  ],
+  "ML Engineer": [
+    "Python",
+    "Linear Algebra",
+    "Data Structures and Algorithms",
+    "Git",
+    "Machine Learning",
+    "Deep Learning",
+    "MLOps",
+    "Cloud Computing"
+  ],
+  "Web Developer": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Git",
+    "UI/UX Design",
+    "React",
+    "Databases",
+    "Backend Development"
+  ],
+  "Data Analyst": [
+    "Excel",
+    "SQL",
+    "Statistics",
+    "Data Visualization",
+    "Tableau",
+    "Python",
+    "R Programming"
+  ],
+  "AI Engineer": [
+    "Python",
+    "Mathematics for Machine Learning",
+    "Machine Learning",
+    "Deep Learning",
+    "Natural Language Processing",
+    "Chatbots",
+    "MLOps",
+    "Cloud Computing"
+  ]
+}
