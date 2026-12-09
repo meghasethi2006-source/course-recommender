@@ -1,10 +1,10 @@
-# 🎓 AI-Powered Course Recommender System
+# AI-Powered Course Recommender System
 
 An AI app that finds the skills you're missing for a target career and recommends
 Coursera courses to fill those gaps, arranged as a step-by-step
 **Beginner → Intermediate → Advanced** learning path.
 
-## 📌 Problem Statement
+##  Problem Statement
 
 Students know the job they want (e.g. *Data Scientist*) but not **which skills they're missing**
 or **which courses to take, in what order**. Online platforms have thousands of courses,
@@ -14,17 +14,17 @@ won't find a course that only says "conversational AI").
 This project solves that with **skill-gap analysis** + **semantic (meaning-based) search**
 using Sentence-BERT.
 
-## ✨ Features
+##  Features
 
 | Feature | What it does |
 |---|---|
-| 🧭 **Skill-gap analysis** | Pick a target role and your current skills → see skills you have ✅, skills **partially covered** by related skills you know 🟡 (e.g. *Mathematics for ML* → *Linear Algebra*), and skills you're missing ❌ |
-| 📚 **Course recommendations** | Top courses for each missing or partial skill, with a reason: *"Recommended because you're missing: SQL"* or *"…you can strengthen: Linear Algebra"* |
-| 🪜 **Learning path** | Courses as numbered steps under Beginner → Intermediate → Advanced, following each role's prerequisite order (e.g. Python before Machine Learning before MLOps) |
-| 🔍 **Search by goal** | Type a goal in plain English (*"build a chatbot"*) → courses that match by **meaning**. Only courses with at least a 45% match are shown, with a helpful note when few or none match |
-| 🎚️ **Filters** | Filter by course level and minimum rating |
+|  **Skill-gap analysis** | Pick a target role and your current skills → see skills you have ✅, skills **partially covered** by related skills you know 🟡 (e.g. *Mathematics for ML* → *Linear Algebra*), and skills you're missing ❌ |
+| **Course recommendations** | Top courses for each missing or partial skill, with a reason: *"Recommended because you're missing: SQL"* or *"…you can strengthen: Linear Algebra"* |
+|  **Learning path** | Courses as numbered steps under Beginner → Intermediate → Advanced, following each role's prerequisite order (e.g. Python before Machine Learning before MLOps) |
+|  **Search by goal** | Type a goal in plain English (*"build a chatbot"*) → courses that match by **meaning**. Only courses with at least a 45% match are shown, with a helpful note when few or none match |
+|  **Filters** | Filter by course level and minimum rating |
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Python** – main language
 - **Pandas** – loading and cleaning the dataset
@@ -32,16 +32,16 @@ using Sentence-BERT.
 - **NumPy** – cosine similarity calculations
 - **Streamlit** – web interface
 
-## ⚙️ How It Works
+##  How It Works
 
 1. **Load the data.** Read the Coursera dataset plus 15 extra NLP / chatbot / LLM courses,
    remove duplicates and non-English courses, and fix missing levels and ratings (167 courses in total).
 2. **Turn courses into embeddings.** Sentence-BERT converts each course (title + category + description)
    into 384 numbers that capture its *meaning*. These are saved to a cache file so the app starts fast.
 3. **Find the skill gap.** Compare the role's skills (`roles.json`) with yours:
-   - same name → ✅ **have**
+   - same name → **have**
    - a skill you know is similar in meaning (≥ 40%, compared using the one-line descriptions in `skills.json`) → 🟡 **partially covered**
-   - otherwise → ❌ **missing**
+   - otherwise → **missing**
 4. **Recommend courses.** For each missing or partial skill, compare `"Learn <skill>"` with every course
    using **cosine similarity**, then add a bonus:
    - **+0.30** if the skill is the **main topic** of the title (the part before "for": *"**SQL** for Data Science"*),
@@ -60,7 +60,7 @@ using Sentence-BERT.
 Role + your skills ─► Skill gap ─► Missing skills ─► Embeddings ─► Cosine similarity ─► Top courses ─► Learning path
 ```
 
-## 📊 Evaluation (Precision@5)
+## Evaluation (Precision@5)
 
 I hand-labelled **10 test queries** with the courses that are truly relevant (labels written
 *before* running the model), then measured how many of the top 5 results are relevant.
@@ -95,7 +95,7 @@ Run it yourself: `python evaluate.py`
 - About 1 in 6 courses has no level listed ("All Levels"), and only 3% are Advanced.
 - The 10 test queries were labelled by one person, so the evaluation is small.
 
-## 🖼️ Screenshots
+## Screenshots
 
 **1. Skill-gap analysis.** Pick a role and your skills; see what you have, what's partially covered, and what's missing.
 
@@ -109,7 +109,7 @@ Run it yourself: `python evaluate.py`
 
 ![Search results for "I want to build chatbots"](screenshots/search.png)
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 recommendation system/
@@ -133,7 +133,7 @@ If you use a brand-new skill, also add a one-line description of it to `data/ski
 **Add more courses:** add rows to `data/extra_courses.csv` (same columns). The embeddings
 are recomputed automatically the next time the app starts.
 
-## ▶️ How to Run (Windows)
+##  How to Run (Windows)
 
 ```powershell
 # 1. Go to the project folder
@@ -156,7 +156,7 @@ python evaluate.py
 > After changing `recommender.py` or the data files, stop the app (Ctrl + C) and start it again.
 > Refreshing the browser is not enough.
 
-## 🚀 Deploy on Streamlit Community Cloud (free)
+##  Deploy on Streamlit Community Cloud (free)
 
 1. Push this folder to a **public GitHub repository** (`.gitignore` already leaves out `.venv` and cache files).
 2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
